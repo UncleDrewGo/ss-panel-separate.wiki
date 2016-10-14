@@ -48,7 +48,7 @@ docker commit <container_id> ss-panel
 
 （用户端口1025为刚建立的admin账号使用，对应的密码登录ss-panel可见） （1026以后的端口为新用户使用，每创建一个新用户请加一个端口映射，例子如下：）
 
-docker run -d -p 80:80 -p 1025:1025 -p 1026:1026 -p 1027:1027 uncledrewgo/ss-panel-separate
+docker run -d -p 80:80 -p 1025:1025 -p 1026:1026 -p 1027:1027 --name ss-panel --link ss-mysql:dockerMysql uncledrewgo/ss-panel-separate
 管理ss-panel
 
 1) 用户管理 使用admin账号登录后台：http://youripaddress:port/admin
