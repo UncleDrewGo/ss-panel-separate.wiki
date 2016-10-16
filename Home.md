@@ -43,7 +43,7 @@ root@[CONTAINER ID]:/ supervisorctl restart nginx
 root@[CONTAINER ID]:/ exit #退出容器
 4) 保存修改到镜像
 
-docker commit <container_id> ss-panel
+docker commit <container_id> uncledrewgo/ss-mysql-separate
 5) 再次启动镜像，后台运行，并指定端口对外
 
 （用户端口1025为刚建立的admin账号使用，对应的密码登录ss-panel可见） （1026以后的端口为新用户使用，每创建一个新用户请加一个端口映射，例子如下：）
