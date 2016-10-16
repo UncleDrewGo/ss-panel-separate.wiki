@@ -61,3 +61,7 @@ docker exec <CONTAINER ID> supervisorctl tail -f shadowsocks stderr
 或者在容器内：
 
 supervisorctl tail -f shadowsocks stderr
+
+
+查看containerName绑定的lingks
+docker inspect -f "{{ .HostConfig.Links }}" ss-panel
