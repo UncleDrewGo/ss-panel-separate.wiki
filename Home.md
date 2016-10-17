@@ -60,13 +60,15 @@ Email: 123@qq.com, Password: 123! Press [Y] to create admin..... 按下[Y]确认
 
 **4) 保存修改到镜像**
 
-docker commit <container_id> uncledrewgo/ss-panel-separate
+docker commit <container_id> ss-panel
 
 **5)停止并删除正在运行的sspanel容器**
 
 ```sudo docker stop < container id >```
 
 ```sudo docker rm < container id>```
+
+```sudo docker tag < image id > uncledrewgo/ss-panel-separate```
 
 **6) 再次启动镜像，后台运行，并指定端口对外**
 
