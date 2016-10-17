@@ -43,12 +43,17 @@ root@[CONTAINER ID]:/ supervisorctl restart nginx
 root@[CONTAINER ID]:/ exit #退出容器
 4) 保存修改到镜像
 
-docker commit <container_id> uncledrewgo/ss-mysql-separate
+docker commit <container_id> uncledrewgo/ss-panel-separate
+
+4.1)stop rm 原来的container
 5) 再次启动镜像，后台运行，并指定端口对外
+
 
 （用户端口1025为刚建立的admin账号使用，对应的密码登录ss-panel可见） （1026以后的端口为新用户使用，每创建一个新用户请加一个端口映射，例子如下：）
 
 docker run -d -p 80:80 -p 1025:1025 -p 1026:1026 -p 1027:1027 --name ss-panel --link ss-mysql:dockerMysql uncledrewgo/ss-panel-separate
+5.1）查看link情况
+docker inspect -f "{{ .HostConfig.Links }}" ss-panel
 管理ss-panel
 
 1) 用户管理 使用admin账号登录后台：http://youripaddress:port/admin
@@ -64,4 +69,3 @@ supervisorctl tail -f shadowsocks stderr
 
 
 查看containerName绑定的lingks
-docker inspect -f "{{ .HostConfig.Links }}" ss-panel
