@@ -64,9 +64,11 @@ docker commit <container_id> ss-panel
 
 **5)停止并删除正在运行的sspanel容器**
 
-```sudo docker stop < container id >```
+```sudo docker stop < old container id >```
 
-```sudo docker rm < container id>```
+```sudo docker rm < old container id>```
+
+```sudo docker rm < old container id>```
 
 ```sudo docker tag < image id > uncledrewgo/ss-panel-separate```
 
