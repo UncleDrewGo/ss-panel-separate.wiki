@@ -24,7 +24,7 @@ https://hub.docker.com/r/maxidea/ss-panel/
 
 ```docker pull uncledrewgo/ss-panel-separate```
 
-**3) 初次运行镜像**
+**3) 初次运行镜像（如果已经运行过镜像，管理员以创建，直接进行第6步）**
 
 注意：需要提前运行mysql的[docker image](https://hub.docker.com/r/uncledrewgo/ss-mysql-separate/)
 
