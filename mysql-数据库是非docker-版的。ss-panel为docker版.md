@@ -60,7 +60,47 @@ ss-panel 需要修改 .env.example 、 docker/.env 、 docker/Config.py中所有
 docker build ./ 生成一个没有标签的镜像
 sudo docker tag <imageID> uncledrewgo/my-sspanel 打标签
 ```
-#####运行docker
+#####初次运行docker（如果以进行过此步骤，则忽略。此步骤主要为了创建超级管理员，给数据库中增加一条初始数据）
+```
+docker run -d -P --name my-sspanel  uncledrewgo/my-sspanel 
+```
+进入容器
+```
+docker exec -i -t < CONTAINER ID > /bin/bash
+
+```
+创建ss-panel管理员帐户
+```
+root@[CONTAINER ID]:/ cd /opt/ss-panel; php xcat createAdmin
+```
+
+正常输出：
+>add admin/ 创建管理员帐号.....Enter your email/输入管理员邮箱: 123@qq.com Enter password for: 123@qq.com / 为 123@qq.com 添加密码 123 Email: 123@qq.com, Password: 123! Press [Y] to create admin..... 按下[Y]确认来确认创建管理员账户..... Y
+
+重启动shadowsocks服务：
+```
+root@[CONTAINER ID]:/ supervisorctl restart shadowsocks
+
+root@[CONTAINER ID]:/ supervisorctl restart nginx
+
+root@[CONTAINER ID]:/ exit #退出容器
+```
+保存修改到镜像
+```
+docker commit my-sspanel 
+```
+停止并删除正在运行的sspanel容器
+```
+sudo docker stop < old container id >
+
+sudo docker rm < old container id>
+
+sudo docker rmi < old image id>
+
+sudo docker tag < image id > uncledrewgo/my-sspanel 
+```
+
+#####再次运行docker
 ```
 sudo docker run -d -p 80:80  -p 1025-1227:1025-1227 --name my-sspanel uncledrewgo/my-sspanel
 ```
